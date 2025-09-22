@@ -64,5 +64,16 @@ namespace ContainerApp.BusinessLayer.Service
             var containers = await _containerRepository.GetAll();
             return _mapper.Map<List<ContainerListDto>>(containers);
         }
+
+        public async Task<ContainerDetailsDto> GetDetails(int id)
+        {
+            var entity = await _containerRepository.GetById(id);
+            if (entity == null)
+            {
+                throw new ArgumentException("No se encontró el contenedor");
+            }
+
+            return _mapper.Map<ContainerDetailsDto>(entity);
+        }
     }
 }

@@ -13,7 +13,6 @@
   <ItemGroup>
     <ProjectReference Include="..\ContainerApp.BusinessLayer\ContainerApp.BusinessLayer.csproj" />
     <ProjectReference Include="..\ContainerApp.DTOs\ContainerApp.DTOs.csproj" />
-    <ProjectReference Include="..\ContainerApp.Entities\ContainerApp.Entities.csproj" />
   </ItemGroup>
 
 </Project>

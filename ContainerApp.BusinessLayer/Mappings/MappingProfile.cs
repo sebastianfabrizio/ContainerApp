@@ -8,6 +8,7 @@ namespace ContainerApp.BusinessLayer.Mappings
         public MappingProfile()
         {
             CreateMap<Container, ContainerListDto>();
+            CreateMap<Container, ContainerDetailsDto>();
             CreateMap<Container, ContainerCreateDto>().ReverseMap();
             CreateMap<Container, ContainerEditDto>().ReverseMap();
         }

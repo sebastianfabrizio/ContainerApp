@@ -46,6 +46,26 @@ namespace ContainerApp.PresentationLayer.Controllers
             }
         }
 
+
+        [HttpGet]
+        public async Task<IActionResult> Detalle(int id)
+        {
+            try
+            {
+                var cont = await _containerService.GetDetails(id);
+                return Ok(cont);
+            }
+            catch (ArgumentException ex)
+            {
+                return NotFound(new { error = ex.Message });
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, new { error = "Error interno del servidor." });
+            }
+        }
+
+
         [HttpPut]
         public async Task<IActionResult> Editar([FromBody] ContainerEditDto dto)
         {

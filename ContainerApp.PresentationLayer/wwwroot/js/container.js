@@ -102,6 +102,29 @@
         });
     });
 
+    $(document).on("click", ".btnDetalle", function () {
+        let id = $(this).data("id");
+
+        $.get("/Container/Detalle/" + id, function (data) {
+            Swal.fire({
+                title: `<i class="fa-solid fa-box"></i> Detalle del Contenedor`,
+                html: `
+                <b>Id: </b>${data.containerId}<br/>
+                <b>Nombre:</b> ${data.name} <br/>
+                <b>Capacidad:</b> ${data.capacity} <br/>
+                <b>Fecha creación:</b> ${new Date(data.createdDate).toLocaleDateString('es-PE')}
+            `,
+                icon: "info"
+            });
+        }).fail(function (xhr) {
+            let msg = xhr.responseJSON?.error || "Error al obtener el detalle.";
+            Swal.fire({
+                icon: "error",
+                title: "Oops...",
+                text: msg
+            });
+        });
+    });
 });
 
 
@@ -113,6 +136,9 @@ function cargarContainers() {
                 <td>${c.capacity}</td>
                 <td>${new Date(c.createdDate).toLocaleDateString('es-PE')}</td>
                 <td>
+                 <button class="btn btn-sm btn-info btnDetalle" data-id="${c.containerId}">
+                        <i class="fa-solid fa-circle-info"></i> Detalle
+                    </button>
                     <button class="btn btn-sm btn-warning btnEditar"
                         data-id="${c.containerId}"
                         data-name="${c.name}"
